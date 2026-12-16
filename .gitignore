@@ -1,0 +1,14 @@
+data/
+__pycache__/
+*.pyc
+
+# Model weights: never uploaded
+*.gguf
+*.ggml
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+models/

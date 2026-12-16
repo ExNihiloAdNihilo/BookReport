@@ -12,8 +12,12 @@ Tesseract and Poppler). On a fake scan of invented text (`tools/fake_scan.py`,
 24 pages) it got 0.03% of words wrong on clean pages and 0.06% on degraded ones,
 not counting quote-mark style. No real scan yet. A card
 picker (code choosing a few cards per reply) is shelved until the lore engine.
-Stage 2 is started: text is split into numbered passages (tried on a
-public-domain novel, kept in the ignored `data/`). The quote guard is here too.
+Stage 2: text is split into numbered passages, cards can be drafted from them,
+and `bookreport.search` finds the passages that bear on a question, using
+keyword search and a local embedding model side by side. On 48 questions about
+a public-domain novel the right passage was among the four returned 41 times
+(31 with keywords alone); the questions were also used to choose the method, so
+expect somewhat less on new ones. The quote guard is here too.
 
 ## Commands
 
@@ -21,6 +25,7 @@ public-domain novel, kept in the ignored `data/`). The quote guard is here too.
 python3 -m bookreport.text_in OUT_DIR scan1.pdf scan2.pdf
 python3 -m bookreport.passages OUT_DIR/book.txt OUT_DIR --pages OUT_DIR/pages.jsonl
 python3 -m bookreport.cards OUT_DIR/passages.jsonl OUT_DIR --model qwen3:8b
+python3 -m bookreport.search OUT_DIR/passages.jsonl "Who hid the letters?"   # first: ollama pull qwen3-embedding:0.6b
 python3 -m bookreport.quote_guard OUT_DIR/book.txt draft.txt --thread thread.txt --names names.txt
 python3 -m unittest
 ```
